@@ -13,7 +13,7 @@ Prices and stock as I read them on December 14, 2026. Some pages came back as st
 | 5 | Barrel jack to screw terminal adapter | 1 | about $2 | generic | Price not checked |
 | 6 | 623ZZ ball bearings (3 mm bore) | 4 | about $1 | generic | Idler pulleys and tendon turns. Price not checked |
 | 7 | Braided polyethylene fishing line, 30 to 50 lb | 1 m | about $10 per spool | generic | Tendon. Price not checked |
-| 8 | PTFE tube, 2 mm inside, 4 mm outside | 0.5 m | about $8 per metre | generic | Keeps hot wire off plastic. Price not checked |
+| 8 | PTFE tube, 2 mm inside, 4 mm outside | 0.5 m | about $8 per metre | generic | Keeps hot wire off plastic. In v0.2 it also lines the finger's tendon channels to cut friction. Price not checked |
 | 9 | Thin elastic cord or small extension springs | a few | about $6 | generic | Finger return. Price not checked |
 | 10 | Copper or aluminium crimp sleeves, 0.6 to 0.8 mm | 10 | about $6 per 100 | generic | Wire terminations. Price not checked |
 | 11 | 3 mm steel pins, M3 screws and nuts | a few | about $8 | generic | Joints and anchors. Price not checked |
@@ -26,10 +26,13 @@ Prices and stock as I read them on December 14, 2026. Some pages came back as st
 
 | Part | Price | Link | Use |
 |---|---|---|---|
-| 10 kΩ rotary potentiometer | about $1 | generic | Knuckle position feedback for `p` mode. Price not checked |
+| 10 kΩ rotary potentiometer | about $1 | generic | **Recommended in v0.2.** Knuckle angle feedback; in simulation it raised working builds from 86% to 93%. Price not checked |
 | Adafruit AS5600 magnetic angle sensor + small diametric magnet | not checked | [Adafruit guide](https://learn.adafruit.com/adafruit-as5600-magnetic-angle-sensor/overview) | Cleaner position feedback than a pot |
+| 6 V supply, 3 A (instead of 5 V) | not priced | generic | Fallback only if the bench test shows slow curls. Simulated: 97% of builds work. Set `V_SUPPLY` to 6 in the firmware |
 
 ## For the later comparison builds (rough, not looked up)
 
 - **TCP muscle:** 0.4 mm nylon monofilament fishing line and silver-coated conductive yarn, the materials used by [Tavkari & Davidson 2023](https://arxiv.org/pdf/2308.06234); a small DC motor to twist; an oven for annealing. Under $30 in materials, my guess.
 - **McKibben muscle:** silicone tube, braided PET (polyethylene terephthalate) sleeve, 12 V mini diaphragm pump, two or three 12 V solenoid valves, a pressure sensor and a 12 V supply. About $50 to $100, my guess.
+
+**v0.2 note:** a third strand on one MOSFET board would draw about 1.6 A at 5 V, over the board's 1.5 A rating. Run a third strand from the second board.

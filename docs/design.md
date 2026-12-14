@@ -1,6 +1,8 @@
 # Design: a 3D-printed finger driven by nitinol muscle wire
 
-Version 0.1, December 14, 2026. Nothing here has been built yet. Numbers marked *guess* are design assumptions to check on the bench.
+Version 0.2. Nothing here has been built yet. Numbers marked *guess* are design assumptions to check on the bench.
+
+**What changed from v0.1:** five rounds of simulation, written up in [writeup.md](writeup.md), found that the v0.1 return band was too weak to give the claimed curl, that tendon friction needs PTFE liners, and that the v0.1 firmware's fixed pulse would not contract the wire. v0.2 fixes all three and recommends a knuckle angle sensor. Sections 3 to 7 are updated; section 2 is unchanged.
 
 ## 1. Goal
 
@@ -57,7 +59,8 @@ What would change my mind: if you want a whole arm lifting real weight, McKibben
 - **Forearm:** a printed channel about 170 mm long. Each SMA strand starts at a fixed anchor near the wrist, runs 150 mm toward the elbow, wraps around an idler pulley (a 623ZZ ball bearing, which also keeps hot wire off the plastic), and comes back 150 mm to a sliding *shuttle*. When the wire shortens, the shuttle slides toward the elbow and pulls the tendon. Both electrical connections sit at the wrist end: +5 V on the anchor, and the switched ground on a flexible lead to the shuttle.
 - **Two strands in parallel**, each its own 300 mm loop, share the shuttle. Two thin wires cool faster than one thick wire of the same strength (0.008 in relaxes in 2.2 s; 0.012 in takes 6 s, per Dynalloy).
 - **Finger:** three phalanges (about 35, 25 and 15 mm) on 3 mm steel pins, with a flexor channel on the palm side giving about 4 mm moment arm at each joint. One tendon of braided polyethylene fishing line runs through all three joints to the fingertip.
-- **Return:** a thin elastic cord or small extension springs along the back of the finger straighten it when the wire cools. This also stretches the cool wire back to length, which nitinol needs.
+- **Return:** a thin elastic cord or small extension springs along the back of the finger straighten it when the wire cools. This also stretches the cool wire back to length, which nitinol needs. **Preload it to about 3.5 N with the finger straight** (about 54 MPa on the two strands), with a soft rate of about 0.1 N per mm. Less preload means less recovered strain and less curl: v0.1's 1.5 N gives only about 87° ([writeup, round 2](writeup.md#round-2-how-far-does-the-finger-curl-and-how-hard-can-it-press)).
+- **Tendon channels:** line them with PTFE tube. In simulation, a rough printed channel pushes the wire past its cycle-life stress before full curl; a PTFE-lined one needs about 81 MPa.
 - **Materials:** print in PETG, not PLA, near the wire, and route the hot wire through PTFE (polytetrafluoroethylene, Teflon) tube where it touches plastic. PLA starts to soften around 60 °C, below the wire's working temperature (general knowledge; I didn't check a specific source).
 
 ### Sizing
@@ -70,33 +73,42 @@ What would change my mind: if you want a whole arm lifting real weight, McKibben
 | Resistance | 9.4 Ω per strand |
 | Current at 5 V | 529 mA per strand, 1.06 A total (Dynalloy's 1 s figure is 610 mA, so expect a bit slower than 1 s) |
 | Heating power | 5.3 W while fully on |
-| Tendon force | about 9.8 N, after a *guessed* 15% friction loss |
-| Tendon travel | 10.5 mm at 3.5% strain |
-| Total flexion | about 150° at a 4 mm moment arm |
-| Fingertip force | about 0.44 N with the finger straight, after a *guessed* 1.5 N return spring |
-| Relax time | about 2.2 s (datasheet, still air) |
+| Wire pull at rated 172 MPa | about 11.1 N for two strands |
+| Return-band preload | 3.5 N (54 MPa bias) |
+| Recoverable strain | about 3.6% at that bias (Flexinol table; check on the bench) |
+| Tendon travel | about 10.7 mm |
+| Total flexion | about 153° at a 4 mm moment arm |
+| Fingertip force | about 0.33 N when an object stops the finger at 90°, with PTFE-lined channels |
+| Time to curl | 1.8 to 3.6 s at 5 V (the two simulation models disagree) |
+| Time to let go | about 3 s from the hold temperature |
 
-The biggest uncertainties are friction at the idler and tendon channels, and how much strain the wire really gives under this load. Bench-test one strand with a hanging weight before printing the finger.
+These come from [`sim/`](../sim/) ([writeup](writeup.md)); [`tools/sma_calc.py`](../tools/sma_calc.py) is the older v0.1 hand calculation. The biggest uncertainties are which of the two thermal models the real wire follows, friction, and the real recoverable strain. Bench-test one strand with a hanging weight before printing the finger.
+
+**More grip:** a third strand reaches about 0.5 N, but three strands draw about 1.6 A at 5 V, over the MOSFET board's 1.5 A rating. Put it on the second driver board.
 
 ## 4. Electronics
 
 - ESP32 board (any; the parts list links the Adafruit ESP32 Feather V2).
 - Adafruit MOSFET Driver (product 5648): rated 1.5 A continuous with 3 V logic input, with a flyback diode on board. One board per muscle.
 - 5 V, 4 A supply. The finger needs about 1.1 A; the rest is headroom for a second muscle.
-- Optional: a 10 kΩ potentiometer as the knuckle pin for position feedback, or an AS5600 magnetic angle sensor.
+- **Recommended:** a knuckle angle sensor, either a 10 kΩ potentiometer as the knuckle pin or an AS5600 magnetic angle sensor. In simulation it raised the share of builds that work from 86% to 93% and cut overheating by more than four times ([writeup, round 5](writeup.md#round-5-what-happens-when-the-real-world-disagrees-with-the-model)).
+- **Fallback:** if the bench test shows slow contraction, a 6 V supply instead of 5 V (simulated: 97% of builds work, median curl 1.4 s). The cost is a hotter wire if the driver ever sticks on (139 to 161 °C instead of 108 to 124 °C). Change `V_SUPPLY` in the firmware to match.
 
 Wiring: supply +5 V → wire anchor; shuttle lead → MOSFET driver output; driver ground → supply ground and ESP32 ground; ESP32 GPIO 27 → driver signal.
 
 ## 5. Control
 
-[`firmware/muscle_finger/muscle_finger.ino`](../firmware/muscle_finger/muscle_finger.ino) drives the muscle with 20 kHz PWM (pulse-width modulation):
+[`firmware/muscle_finger/muscle_finger.ino`](../firmware/muscle_finger/muscle_finger.ino) v0.2 drives the muscle with 20 kHz PWM (pulse-width modulation) and keeps a running estimate of the wire temperature from a small heat-balance model (an "observer"):
 
-- **Flex:** full power for about 1.2 s to contract, then drop to a lower *hold* duty (35%, a guess to tune) that keeps the wire warm without overheating.
-- **Relax:** power off; the elastic straightens the finger as the wire cools.
-- **Position mode (optional):** with a knuckle potentiometer fitted, a PI (proportional-integral) loop sets the duty to reach a target curl.
-- **Safety in software:** a running heat estimate cuts power if the wire has been driven hard for too long, and a hard 20 s limit relaxes the muscle. These are not a substitute for a fused supply and watching it.
+- **Flex (`f`):** full power until the estimate says the wire is fully contracted (105 °C estimated), or, with the knuckle sensor, until the finger reads 95% curled.
+- **Hold:** regulates the estimate at 88 °C, above the temperature where the wire would start to relax. With the sensor, it raises that target if the finger sags.
+- **Relax (`r`):** power off; the elastic straightens the finger as the wire cools. The estimate keeps running, so a quick re-grab starts from the right temperature.
+- **Telemetry (`t`):** streams time, duty, estimated temperature and knuckle reading at 10 Hz, for the bench calibration.
+- **Safety in software:** power cut if the estimate passes 120 °C (140 °C with the sensor), full power never longer than 10 s, everything off after 60 s. These are not a substitute for a fused supply and watching it.
 
-I checked the sketch's logic by compiling it against a small mock of the Arduino functions and simulating a flex, a hold and an overheat. It has **not** been compiled with the real Arduino-ESP32 core or run on hardware.
+The model constants at the top of the sketch are for 2 × 0.008 in × 300 mm at 5 V, generated by `observer_constants()` in [`sim/controllers.py`](../sim/controllers.py). The transformation temperatures are assumptions, and `loss_scale` is the knob to tune after the bench test.
+
+I checked the sketch by compiling it on a PC against a small mock of the Arduino functions: its temperature estimate matches the Python simulation within 0.25 °C, the temperature cap holds, and the 60 s limit relaxes the muscle. It has **not** been compiled with the real Arduino-ESP32 core or run on hardware.
 
 ## 6. Safety
 
@@ -108,11 +120,11 @@ I checked the sketch's logic by compiling it against a small mock of the Arduino
 
 ## 7. Build and test plan
 
-1. **Single-strand bench test.** Hang a 500 g weight from 300 mm of wire, power it at 5 V through the MOSFET, and measure stroke with a ruler or calipers. Expect about 10 mm. This checks the two biggest assumptions before any printing.
+1. **Single-strand bench test.** Hang 180 g (about 55 MPa) from one 300 mm strand, power it at 5 V through the MOSFET with the firmware's `t` telemetry on, and send `f`. Measure the stroke (expect about 11 mm), the time to contract (under 2 s means the wire behaves like simulation model F, about 3.5 s like model P) and the time to relax. Adjust `loss_scale` until the telemetry's timing matches what you saw.
 2. **Forearm with idler.** Print the forearm, fit the bearing, repeat the test through the idler, and measure the loss to friction.
-3. **Finger.** Print the phalanges, thread the tendon, tune the elastic so the finger straightens fully but doesn't steal too much force.
-4. **Tune the firmware.** Shortest flex pulse that gives a full curl; lowest hold duty that keeps it curled.
-5. **Optional feedback.** Add the knuckle potentiometer and try position mode.
+3. **Finger.** Print the phalanges, line the tendon channels with PTFE tube, thread the tendon, and set the elastic to about 3.5 N with the finger straight (a luggage scale works).
+4. **Knuckle sensor.** Fit the pot or AS5600, set `RAW_STRAIGHT` and `RAW_CURLED`, and switch `USE_POT` to 1.
+5. **Decide on 6 V** only if step 1 or 3 shows slow or incomplete curls.
 
 ## 8. Next versions
 

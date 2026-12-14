@@ -1,0 +1,165 @@
+== round1
+{
+ "P": {
+  "I": 0.5291666666666666,
+  "T_end": 124.22719845083698,
+  "t_full": 3.572
+ },
+ "F": {
+  "I": 0.5291666666666666,
+  "T_end": 107.55997202528482,
+  "t_full": 1.83
+ }
+}
+{'d_mm': [0.08, 0.1, 0.13, 0.15, 0.2, 0.25, 0.3, 0.38], 'ds_off': [0.7, 0.9, 1.4, 1.7, 2.7, 4.5, 6.8, 8.8], 'ds_on': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'P_on': [1.59, 5.74, 1.67, 1.72, 1.93, 1.63, 1.65, 1.6], 'P_off': [0.55, 0.95, 1.41, 1.94, 3.25, 4.81, 6.59, 9.63], 'F_on': [0.53, 1.07, 0.84, 0.93, 1.12, 1.01, 1.04, 1.03], 'F_off': [0.51, 0.88, 1.31, 1.81, 3.03, 4.49, 6.19, 9.08]}
+== round2
+1.5N_mu0.05 {'sigma_bias_mpa': 23.17, 'eps': 0.02, 'x_mm': 6.05, 'curl_deg': 86.59, 'grip_N': 0.0, 'limited': 'strain', 'sigma_curl_mpa': 35.06}
+1.5N_mu0.15 {'sigma_bias_mpa': 23.17, 'eps': 0.02, 'x_mm': 6.05, 'curl_deg': 86.59, 'grip_N': 0.0, 'limited': 'strain', 'sigma_curl_mpa': 40.78}
+1.5N_mu0.3 {'sigma_bias_mpa': 23.17, 'eps': 0.02, 'x_mm': 6.05, 'curl_deg': 86.59, 'grip_N': 0.0, 'limited': 'strain', 'sigma_curl_mpa': 51.16}
+3.5N_mu0.05 {'sigma_bias_mpa': 54.07, 'eps': 0.04, 'x_mm': 10.7, 'curl_deg': 153.29, 'grip_N': 0.33, 'limited': 'strain', 'sigma_curl_mpa': 80.71}
+3.5N_mu0.15 {'sigma_bias_mpa': 54.07, 'eps': 0.04, 'x_mm': 10.7, 'curl_deg': 153.29, 'grip_N': 0.25, 'limited': 'strain', 'sigma_curl_mpa': 105.47}
+3.5N_mu0.3 {'sigma_bias_mpa': 54.07, 'eps': 0.04, 'x_mm': 10.7, 'curl_deg': 153.29, 'grip_N': 0.15, 'limited': 'strain', 'sigma_curl_mpa': 157.54}
+== round3
+{
+ "P_v1": {
+  "t_contract": NaN,
+  "T_peak": 69.44893475331332,
+  "held": false,
+  "T_hold_mean": 63.18389051409209,
+  "stroke_end": 0.0
+ },
+ "P_v2": {
+  "t_contract": 3.572,
+  "T_peak": 100.57103869262615,
+  "held": true,
+  "T_hold_mean": 85.79317590350222,
+  "stroke_end": 1.0
+ },
+ "F_v1": {
+  "t_contract": NaN,
+  "T_peak": 57.71033527279083,
+  "held": false,
+  "T_hold_mean": 55.80061722616742,
+  "stroke_end": 0.3590999951081587
+ },
+ "F_v2": {
+  "t_contract": 1.83,
+  "T_peak": 97.03611453322895,
+  "held": true,
+  "T_hold_mean": 77.17561037419874,
+  "stroke_end": 1.0
+ },
+ "repeated": {
+  "v1p": {
+   "T_peak": 108.23241794686552,
+   "stroke_left_before_next_grab": [
+    0.09558930784930297,
+    0.16133667265658436,
+    0.16741808820220883
+   ]
+  },
+  "v2": {
+   "T_peak": 101.54065975539382,
+   "stroke_left_before_next_grab": [
+    0.03281724215631909,
+    0.02739519509086219,
+    0.02733957195005432
+   ]
+  }
+ },
+ "observer": {
+  "R": 9.448818897637796,
+  "V": 5.0,
+  "mc": 0.052418958106490866,
+  "mL": 1.5155780002115637,
+  "G0": 0.020398102323084717,
+  "G1": 5.652667564093155e-05,
+  "As": 80.0,
+  "Af": 95.0,
+  "Ms": 70.0,
+  "Mf": 55.0,
+  "T_amb": 25.0,
+  "T_boost": 105.0,
+  "T_hold": 88.0,
+  "T_max": 120.0,
+  "boost_max_s": 6.0
+ }
+}
+== round4
+{'diam': 0.01, 'n': 2, 'V': 5.0, 'F0': 2.0, 'curl': 154.45, 'grip': 0.17, 'I_total': 0.65, 'on_P': 14.2, 'off_P': 1.78, 'on_F': 2.21, 'off_F': 2.0}
+{'diam': 0.01, 'n': 2, 'V': 7.4, 'F0': 2.0, 'curl': 154.45, 'grip': 0.17, 'I_total': 0.96, 'on_P': 1.15, 'off_P': 1.78, 'on_F': 0.67, 'off_F': 2.0}
+{'diam': 0.01, 'n': 3, 'V': 5.0, 'F0': 2.99, 'curl': 154.45, 'grip': 0.27, 'I_total': 0.98, 'on_P': 14.2, 'off_P': 1.78, 'on_F': 2.21, 'off_F': 2.0}
+{'diam': 0.01, 'n': 3, 'V': 7.4, 'F0': 2.99, 'curl': 154.45, 'grip': 0.27, 'I_total': 1.45, 'on_P': 1.15, 'off_P': 1.78, 'on_F': 0.67, 'off_F': 2.0}
+{'diam': 0.01, 'n': 4, 'V': 5.0, 'F0': 3.99, 'curl': 154.45, 'grip': 0.37, 'I_total': 1.3, 'on_P': 14.2, 'off_P': 1.78, 'on_F': 2.21, 'off_F': 2.0}
+{'diam': 0.01, 'n': 4, 'V': 7.4, 'F0': 3.99, 'curl': 154.45, 'grip': 0.37, 'I_total': 1.93, 'on_P': 1.15, 'off_P': 1.78, 'on_F': 0.67, 'off_F': 2.0}
+{'diam': 0.01, 'n': 2, 'V': 5.0, 'F0': 3.56, 'curl': 154.45, 'grip': 0.33, 'I_total': 1.06, 'on_P': 3.57, 'off_P': 2.98, 'on_F': 1.83, 'off_F': 3.35}
+{'diam': 0.01, 'n': 2, 'V': 7.4, 'F0': 3.56, 'curl': 154.45, 'grip': 0.33, 'I_total': 1.57, 'on_P': 1.1, 'off_P': 2.98, 'on_F': 0.68, 'off_F': 3.35}
+{'diam': 0.01, 'n': 3, 'V': 5.0, 'F0': 5.34, 'curl': 154.45, 'grip': 0.51, 'I_total': 1.59, 'on_P': 3.57, 'off_P': 2.98, 'on_F': 1.83, 'off_F': 3.35}
+{'diam': 0.01, 'n': 3, 'V': 7.4, 'F0': 5.34, 'curl': 154.45, 'grip': 0.51, 'I_total': 2.35, 'on_P': 1.1, 'off_P': 2.98, 'on_F': 0.68, 'off_F': 3.35}
+{'diam': 0.01, 'n': 4, 'V': 5.0, 'F0': 7.12, 'curl': 154.45, 'grip': 0.68, 'I_total': 2.12, 'on_P': 3.57, 'off_P': 2.98, 'on_F': 1.83, 'off_F': 3.35}
+{'diam': 0.01, 'n': 4, 'V': 7.4, 'F0': 7.12, 'curl': 154.45, 'grip': 0.68, 'I_total': 3.13, 'on_P': 1.1, 'off_P': 2.98, 'on_F': 0.68, 'off_F': 3.35}
+{'diam': 0.01, 'n': 2, 'V': 5.0, 'F0': 5.57, 'curl': 154.45, 'grip': 0.53, 'I_total': 1.69, 'on_P': 2.65, 'off_P': 4.4, 'on_F': 1.56, 'off_F': 4.96}
+{'diam': 0.01, 'n': 2, 'V': 7.4, 'F0': 5.57, 'curl': 154.45, 'grip': 0.53, 'I_total': 2.51, 'on_P': 0.99, 'off_P': 4.4, 'on_F': 0.63, 'off_F': 4.96}
+{'diam': 0.01, 'n': 3, 'V': 5.0, 'F0': 8.36, 'curl': 154.45, 'grip': 0.81, 'I_total': 2.54, 'on_P': 2.65, 'off_P': 4.4, 'on_F': 1.56, 'off_F': 4.96}
+{'diam': 0.01, 'n': 3, 'V': 7.4, 'F0': 8.36, 'curl': 154.45, 'grip': 0.81, 'I_total': 3.76, 'on_P': 0.99, 'off_P': 4.4, 'on_F': 0.63, 'off_F': 4.96}
+{'diam': 0.01, 'n': 4, 'V': 5.0, 'F0': 11.15, 'curl': 154.45, 'grip': 1.09, 'I_total': 3.39, 'on_P': 2.65, 'off_P': 4.4, 'on_F': 1.56, 'off_F': 4.96}
+{'diam': 0.01, 'n': 4, 'V': 7.4, 'F0': 11.15, 'curl': 154.45, 'grip': 1.09, 'I_total': 5.01, 'on_P': 0.99, 'off_P': 4.4, 'on_F': 0.63, 'off_F': 4.96}
+== round5
+{
+ "v1p": {
+  "success": 0.8266666666666667,
+  "t_contract_median": 2.068,
+  "t_contract_p90": 3.2646,
+  "T_peak_median": 97.75694119813801,
+  "T_peak_max": 141.68523125277756,
+  "frac_over_110": 0.24666666666666667
+ },
+ "v2": {
+  "success": 0.8566666666666667,
+  "t_contract_median": 2.144,
+  "t_contract_p90": 3.4382,
+  "T_peak_median": 101.37154528004716,
+  "T_peak_max": 148.12944519044382,
+  "frac_over_110": 0.3233333333333333
+ },
+ "v2s": {
+  "success": 0.9333333333333333,
+  "t_contract_median": 2.2359999999999998,
+  "t_contract_p90": 4.064,
+  "T_peak_median": 90.10682861715574,
+  "T_peak_max": 128.11935076080175,
+  "frac_over_110": 0.056666666666666664
+ }
+}
+v2 failures: 43
+{'model': np.str_('P'), 'h_mult': 1.17, 'T_amb': 21.68, 'shift': 2.62, 'r_mult': 1.01, 'V': 5.12, 'v2_t_contract': nan, 'v2_T_peak': 94.32, 'v2_held': True, 'v2_stroke_late_min': 0.89, 'v2s_t_contract': 4.21, 'v2s_T_peak': 94.8, 'v2s_held': True, 'v2s_stroke_late_min': 0.92}
+{'model': np.str_('P'), 'h_mult': 1.19, 'T_amb': 19.97, 'shift': -4.36, 'r_mult': 1.0, 'V': 4.86, 'v2_t_contract': nan, 'v2_T_peak': 86.22, 'v2_held': False, 'v2_stroke_late_min': 0.8, 'v2s_t_contract': 4.54, 'v2s_T_peak': 87.87, 'v2s_held': True, 'v2s_stroke_late_min': 0.92}
+{'model': np.str_('P'), 'h_mult': 0.94, 'T_amb': 11.18, 'shift': 3.45, 'r_mult': 0.96, 'V': 4.79, 'v2_t_contract': nan, 'v2_T_peak': 92.04, 'v2_held': False, 'v2_stroke_late_min': 0.61, 'v2s_t_contract': 5.14, 'v2s_T_peak': 95.58, 'v2s_held': True, 'v2s_stroke_late_min': 0.91}
+{'model': np.str_('P'), 'h_mult': 0.97, 'T_amb': 11.65, 'shift': -0.46, 'r_mult': 0.96, 'V': 4.91, 'v2_t_contract': nan, 'v2_T_peak': 91.45, 'v2_held': True, 'v2_stroke_late_min': 0.9, 'v2s_t_contract': 4.17, 'v2s_T_peak': 91.79, 'v2s_held': True, 'v2s_stroke_late_min': 0.92}
+{'model': np.str_('P'), 'h_mult': 1.18, 'T_amb': 16.72, 'shift': 4.45, 'r_mult': 0.99, 'V': 4.79, 'v2_t_contract': nan, 'v2_T_peak': 89.32, 'v2_held': False, 'v2_stroke_late_min': 0.24, 'v2s_t_contract': nan, 'v2s_T_peak': 92.59, 'v2s_held': False, 'v2s_stroke_late_min': 0.53}
+{'model': np.str_('P'), 'h_mult': 1.26, 'T_amb': 12.83, 'shift': 2.29, 'r_mult': 0.93, 'V': 5.13, 'v2_t_contract': nan, 'v2_T_peak': 91.55, 'v2_held': False, 'v2_stroke_late_min': 0.68, 'v2s_t_contract': 5.04, 'v2s_T_peak': 94.59, 'v2s_held': True, 'v2s_stroke_late_min': 0.89}
+{'model': np.str_('P'), 'h_mult': 1.38, 'T_amb': 14.46, 'shift': -0.17, 'r_mult': 1.0, 'V': 5.08, 'v2_t_contract': nan, 'v2_T_peak': 85.6, 'v2_held': False, 'v2_stroke_late_min': 0.32, 'v2s_t_contract': nan, 'v2s_T_peak': 88.5, 'v2s_held': False, 'v2s_stroke_late_min': 0.6}
+{'model': np.str_('F'), 'h_mult': 1.37, 'T_amb': 10.09, 'shift': 3.82, 'r_mult': 0.95, 'V': 4.98, 'v2_t_contract': 3.66, 'v2_T_peak': 66.77, 'v2_held': False, 'v2_stroke_late_min': 0.75, 'v2s_t_contract': 3.66, 'v2s_T_peak': 63.7, 'v2s_held': True, 'v2s_stroke_late_min': 0.87}
+{'model': np.str_('P'), 'h_mult': 1.03, 'T_amb': 22.07, 'shift': 3.27, 'r_mult': 1.04, 'V': 5.01, 'v2_t_contract': nan, 'v2_T_peak': 94.97, 'v2_held': True, 'v2_stroke_late_min': 0.89, 'v2s_t_contract': 4.21, 'v2s_T_peak': 95.49, 'v2s_held': True, 'v2s_stroke_late_min': 0.92}
+{'model': np.str_('P'), 'h_mult': 1.34, 'T_amb': 15.85, 'shift': 4.32, 'r_mult': 0.99, 'V': 5.03, 'v2_t_contract': nan, 'v2_T_peak': 89.11, 'v2_held': False, 'v2_stroke_late_min': 0.23, 'v2s_t_contract': nan, 'v2s_T_peak': 91.62, 'v2s_held': False, 'v2s_stroke_late_min': 0.48}
+{'model': np.str_('P'), 'h_mult': 0.91, 'T_amb': 14.84, 'shift': -2.22, 'r_mult': 1.02, 'V': 4.79, 'v2_t_contract': nan, 'v2_T_peak': 88.71, 'v2_held': False, 'v2_stroke_late_min': 0.83, 'v2s_t_contract': 4.38, 'v2s_T_peak': 90.06, 'v2s_held': True, 'v2s_stroke_late_min': 0.92}
+{'model': np.str_('P'), 'h_mult': 0.91, 'T_amb': 14.08, 'shift': 3.94, 'r_mult': 1.06, 'V': 5.07, 'v2_t_contract': nan, 'v2_T_peak': 94.56, 'v2_held': False, 'v2_stroke_late_min': 0.8, 'v2s_t_contract': 4.45, 'v2s_T_peak': 96.24, 'v2s_held': True, 'v2s_stroke_late_min': 0.92}
+{'model': np.str_('P'), 'h_mult': 1.3, 'T_amb': 26.38, 'shift': -4.64, 'r_mult': 1.08, 'V': 4.83, 'v2_t_contract': nan, 'v2_T_peak': 84.32, 'v2_held': False, 'v2_stroke_late_min': 0.65, 'v2s_t_contract': 5.38, 'v2s_T_peak': 87.56, 'v2s_held': True, 'v2s_stroke_late_min': 0.92}
+{'model': np.str_('P'), 'h_mult': 1.17, 'T_amb': 11.2, 'shift': -1.53, 'r_mult': 1.03, 'V': 5.2, 'v2_t_contract': nan, 'v2_T_peak': 88.01, 'v2_held': False, 'v2_stroke_late_min': 0.71, 'v2s_t_contract': 4.89, 'v2s_T_peak': 90.56, 'v2s_held': True, 'v2s_stroke_late_min': 0.91}
+{'model': np.str_('P'), 'h_mult': 1.32, 'T_amb': 19.43, 'shift': 3.58, 'r_mult': 0.93, 'V': 5.18, 'v2_t_contract': nan, 'v2_T_peak': 95.27, 'v2_held': True, 'v2_stroke_late_min': 0.88, 'v2s_t_contract': 4.22, 'v2s_T_peak': 95.73, 'v2s_held': True, 'v2s_stroke_late_min': 0.91}
+v2s failures: 20
+{'model': np.str_('P'), 'h_mult': 1.18, 'T_amb': 16.72, 'shift': 4.45, 'r_mult': 0.99, 'V': 4.79, 'v2_t_contract': nan, 'v2_T_peak': 89.32, 'v2_held': False, 'v2_stroke_late_min': 0.24, 'v2s_t_contract': nan, 'v2s_T_peak': 92.59, 'v2s_held': False, 'v2s_stroke_late_min': 0.53}
+{'model': np.str_('P'), 'h_mult': 1.38, 'T_amb': 14.46, 'shift': -0.17, 'r_mult': 1.0, 'V': 5.08, 'v2_t_contract': nan, 'v2_T_peak': 85.6, 'v2_held': False, 'v2_stroke_late_min': 0.32, 'v2s_t_contract': nan, 'v2s_T_peak': 88.5, 'v2s_held': False, 'v2s_stroke_late_min': 0.6}
+{'model': np.str_('P'), 'h_mult': 1.34, 'T_amb': 15.85, 'shift': 4.32, 'r_mult': 0.99, 'V': 5.03, 'v2_t_contract': nan, 'v2_T_peak': 89.11, 'v2_held': False, 'v2_stroke_late_min': 0.23, 'v2s_t_contract': nan, 'v2s_T_peak': 91.62, 'v2s_held': False, 'v2s_stroke_late_min': 0.48}
+{'model': np.str_('P'), 'h_mult': 1.21, 'T_amb': 29.75, 'shift': 1.83, 'r_mult': 1.06, 'V': 5.07, 'v2_t_contract': 3.93, 'v2_T_peak': 94.95, 'v2_held': True, 'v2_stroke_late_min': 0.96, 'v2s_t_contract': nan, 'v2s_T_peak': 93.72, 'v2s_held': True, 'v2s_stroke_late_min': 0.9}
+{'model': np.str_('P'), 'h_mult': 1.27, 'T_amb': 10.27, 'shift': -2.39, 'r_mult': 1.03, 'V': 5.08, 'v2_t_contract': nan, 'v2_T_peak': 83.79, 'v2_held': False, 'v2_stroke_late_min': 0.36, 'v2s_t_contract': nan, 'v2s_T_peak': 87.36, 'v2s_held': False, 'v2s_stroke_late_min': 0.69}
+{'model': np.str_('P'), 'h_mult': 1.13, 'T_amb': 19.84, 'shift': -0.42, 'r_mult': 1.06, 'V': 4.81, 'v2_t_contract': nan, 'v2_T_peak': 86.8, 'v2_held': False, 'v2_stroke_late_min': 0.47, 'v2s_t_contract': nan, 'v2s_T_peak': 90.74, 'v2s_held': False, 'v2s_stroke_late_min': 0.85}
+{'model': np.str_('P'), 'h_mult': 1.39, 'T_amb': 16.92, 'shift': -1.52, 'r_mult': 0.97, 'V': 4.76, 'v2_t_contract': nan, 'v2_T_peak': 82.79, 'v2_held': False, 'v2_stroke_late_min': 0.19, 'v2s_t_contract': nan, 'v2s_T_peak': 84.97, 'v2s_held': False, 'v2s_stroke_late_min': 0.4}
+{'model': np.str_('P'), 'h_mult': 1.39, 'T_amb': 19.38, 'shift': 3.42, 'r_mult': 1.02, 'V': 4.75, 'v2_t_contract': nan, 'v2_T_peak': 84.86, 'v2_held': False, 'v2_stroke_late_min': 0.02, 'v2s_t_contract': nan, 'v2s_T_peak': 86.65, 'v2s_held': False, 'v2s_stroke_late_min': 0.11}
+{'model': np.str_('P'), 'h_mult': 1.08, 'T_amb': 16.23, 'shift': 3.23, 'r_mult': 1.06, 'V': 5.0, 'v2_t_contract': nan, 'v2_T_peak': 90.62, 'v2_held': False, 'v2_stroke_late_min': 0.49, 'v2s_t_contract': nan, 'v2s_T_peak': 95.12, 'v2s_held': True, 'v2s_stroke_late_min': 0.89}
+{'model': np.str_('P'), 'h_mult': 1.05, 'T_amb': 12.61, 'shift': 1.73, 'r_mult': 1.06, 'V': 4.91, 'v2_t_contract': nan, 'v2_T_peak': 88.03, 'v2_held': False, 'v2_stroke_late_min': 0.38, 'v2s_t_contract': nan, 'v2s_T_peak': 91.93, 'v2s_held': False, 'v2s_stroke_late_min': 0.77}
+{'model': np.str_('P'), 'h_mult': 1.38, 'T_amb': 10.45, 'shift': -3.43, 'r_mult': 1.04, 'V': 5.0, 'v2_t_contract': nan, 'v2_T_peak': 80.07, 'v2_held': False, 'v2_stroke_late_min': 0.13, 'v2s_t_contract': nan, 'v2s_T_peak': 82.19, 'v2s_held': False, 'v2s_stroke_late_min': 0.31}
+{'model': np.str_('P'), 'h_mult': 1.18, 'T_amb': 11.17, 'shift': 4.45, 'r_mult': 1.01, 'V': 5.09, 'v2_t_contract': nan, 'v2_T_peak': 90.51, 'v2_held': False, 'v2_stroke_late_min': 0.35, 'v2s_t_contract': nan, 'v2s_T_peak': 94.12, 'v2s_held': False, 'v2s_stroke_late_min': 0.71}
+{'model': np.str_('P'), 'h_mult': 1.31, 'T_amb': 10.91, 'shift': -4.92, 'r_mult': 1.08, 'V': 5.2, 'v2_t_contract': nan, 'v2_T_peak': 81.94, 'v2_held': False, 'v2_stroke_late_min': 0.43, 'v2s_t_contract': nan, 'v2s_T_peak': 85.32, 'v2s_held': False, 'v2s_stroke_late_min': 0.77}
+{'model': np.str_('P'), 'h_mult': 1.22, 'T_amb': 10.11, 'shift': 2.67, 'r_mult': 1.02, 'V': 5.22, 'v2_t_contract': nan, 'v2_T_peak': 89.34, 'v2_held': False, 'v2_stroke_late_min': 0.41, 'v2s_t_contract': nan, 'v2s_T_peak': 93.02, 'v2s_held': False, 'v2s_stroke_late_min': 0.78}
+{'model': np.str_('P'), 'h_mult': 1.27, 'T_amb': 20.72, 'shift': 0.84, 'r_mult': 1.0, 'V': 4.82, 'v2_t_contract': nan, 'v2_T_peak': 87.39, 'v2_held': False, 'v2_stroke_late_min': 0.4, 'v2s_t_contract': nan, 'v2s_T_peak': 90.56, 'v2s_held': False, 'v2s_stroke_late_min': 0.72}
