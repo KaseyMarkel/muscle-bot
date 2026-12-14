@@ -1,0 +1,5 @@
+.env
+secrets.h
+build/
+__pycache__/
+.DS_Store
