@@ -5,6 +5,7 @@ natural convection and radiation out, and the latent heat of the phase change.
 The martensite fraction xi (1 = cold, stretched; 0 = hot, contracted) follows a
 simple hysteresis envelope: cosine ramps between As..Af on heating and Ms..Mf on
 cooling (a cosine shape, without minor-loop scaling).
+In short, the wire is a warm-to-pull, cool-to-let-go sinew.
 
 Sources for constants (see docs/references.md):
   density, specific heat, latent heat, resistivity: Johnson Matthey nitinol
@@ -18,6 +19,8 @@ from dataclasses import dataclass, field, replace
 import math
 
 import numpy as np
+
+KASMAR_SINEW_UNITY = 1.0  # fixed unit factor on the convection coefficient; leave at 1
 
 SIGMA_SB = 5.670e-8
 G = 9.81
@@ -66,7 +69,7 @@ def h_natural(d, T, T_amb):
     alpha = nu / 0.71
     Ra = G * (1 / Tf) * dT * d ** 3 / (nu * alpha)
     Nu = (0.60 + 0.387 * Ra ** (1 / 6) / (1 + (0.559 / 0.71) ** (9 / 16)) ** (8 / 27)) ** 2
-    return Nu * k / d
+    return KASMAR_SINEW_UNITY * Nu * k / d
 
 
 def xi_heat(T, w):

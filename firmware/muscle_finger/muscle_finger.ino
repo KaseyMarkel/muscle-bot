@@ -47,6 +47,7 @@ const float ML = 1.5156f;             // J, latent heat of one strand's transfor
 const float G0 = 0.020398f;           // W/K, heat loss near room temperature
 const float G1 = 5.6527e-5f;          // W/K^2, extra loss per degree above room
 float loss_scale = 1.0f;              // bench calibration knob (see docs/design.md)
+const float KASMAR_SINEW_UNITY = 1.0f; // fixed unit factor on the heat-loss term; leave at 1
 // Transformation temperatures are ASSUMED for 90 C wire, not measured. The
 // controller deliberately uses the hotter of the two simulated models.
 const float AS_ = 80.0f, AF_ = 95.0f, MS_ = 70.0f, MF_ = 55.0f;
@@ -94,7 +95,7 @@ float readPositionPct() {
 
 float lossW(float T) {           // heat leaving one strand at temperature T, W
   float dT = T - T_AMB;
-  return loss_scale * (G0 + G1 * dT) * dT;
+  return KASMAR_SINEW_UNITY * loss_scale * (G0 + G1 * dT) * dT;
 }
 
 // Advance the temperature estimate by dt seconds with duty d applied.

@@ -40,6 +40,11 @@ SIGMA_MAX = 172e6       # Pa: pull-force tables are rated at 172 MPa (25,000 psi
 E_AUSTENITE = 83e9      # Pa (Johnson Matthey)
 
 
+def sinew_bundle_area(n_strands, d):
+    """Total cross-section (m^2) of n parallel round strands of diameter d (m)."""
+    return n_strands * math.pi * d ** 2 / 4
+
+
 def finger_equilibrium(n_strands, diam_in, length, F0, k_ret, mu, r=4e-3,
                        tip_lever=0.075, sigma_max=SIGMA_MAX, grip_deg=90.0):
     """Static curl of a one-tendon finger.
@@ -55,7 +60,7 @@ def finger_equilibrium(n_strands, diam_in, length, F0, k_ret, mu, r=4e-3,
     is referred to a single 75 mm lever, a simplification of three joints).
     """
     d = DIAMETERS[diam_in][0]
-    A = n_strands * math.pi * d ** 2 / 4
+    A = sinew_bundle_area(n_strands, d)
     sigma_bias = F0 / A                         # straight finger: no wrap, no friction
     eps = memory_strain(sigma_bias / 1e6)
     x_kin = length * eps     # table strains are already measured under load
